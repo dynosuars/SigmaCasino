@@ -1,0 +1,28 @@
+@media (max-width: 740px) {
+  .game-grid, .section-row { grid-template-columns: 1fr; gap: 18px; }
+  .visual { min-height: 175px; }
+  .stats { grid-template-columns: 1fr; }
+  .stat { display: flex; align-items: center; justify-content: space-between; }
+  .stat-value { margin: 0; }
+  .topbar nav { gap: 12px; }
+  .topbar nav a { font-size: .78rem; }
+  .play-layout { grid-template-columns: 1fr; }
+  .play-console { min-height: 320px; }
+  .scorecard { width: min(100%, 430px); margin: 0 auto; }
+  .ecard-head { flex-direction: column; }
+  .pachinko-head { flex-direction: column; }
+}
+@media (max-width: 430px) {
+  .wrap { width: min(100% - 26px, 1120px); }
+  .topbar { padding-right: 13px; padding-left: 13px; }
+  .topbar nav { gap: 8px; }
+  .topbar nav a { font-size: .72rem; }
+  .game-heading { display: block; }
+  .tag { display: inline-block; margin-top: 7px; }
+  .sim-head { align-items: flex-start; flex-direction: column; }
+  .tabletop-head { align-items: flex-start; flex-direction: column; }
+  .die { width: 51px; height: 51px; }
+  .pip { width: 7px; height: 7px; }
+  .path-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .pachinko-3d { height: 300px; }
+}

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101410">
+  <title>Sigma Casino</title>
+  <link rel="stylesheet" href="style/base.css">
+  <link rel="stylesheet" href="style/ecard.css">
+  <link rel="stylesheet" href="style/pachinko.css">
+  <link rel="stylesheet" href="style/yahtzee.css">
+  <link rel="stylesheet" href="style/responsive.css">
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#" aria-label="Sigma Casino home">Sigma Casino</a>
+    <nav aria-label="Game navigation">
+      <a href="#emperor">Emperor &amp; Slave</a>
+      <a href="#yahtzee">Yahtzee</a>
+      <a href="#pachinko">Pachinko</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">AP Statistics</span>
+      <h1>Three games.<br>Probability in a nutshell</h1>
+      <p>哪有小孩天天哭，哪有赌狗天天输</p>
+      <img src="images/gambling.jpg" alt="Gambling" width="600" height="400">
+    </section>
+
+    <nav class="game-nav topbar-nav" aria-label="Jump to a game"> 
+      <a href="#emperor">01 · Emperor &amp; Slave</a>
+      <a href="#yahtzee">02 · Player-leaning Yahtzee</a>
+      <a href="#pachinko">03 · Kaiji-inspired Pachinko</a>
+    </nav>
+
+    <article class="game" id="emperor">
+      <div class="game-heading">
+        <div>
+          <span class="game-index">Game 01 · E-card</span>
+          <h2>Emperor &amp; Slave</h2>
+          <p class="subtitle">Play a five-card match against the house’s Emperor side. Choose from your visible hand; each card is spent after it is played.</p>
+        </div>
+        <span class="tag">House always plays Emperor side</span>
+      </div>
+      <section class="ecard-game" aria-label="Playable Emperor and Slave card game">
+        <div class="ecard-board">
+          <div class="ecard-head">
+            <h3>Your hand vs. the Emperor house</h3>
+            <span class="turn-counter" id="ecard-round">Round 0</span>
+          </div>
+          <p class="ecard-status" id="ecard-status" role="status" aria-live="polite">Choose one of your five cards. Played cards leave both hands for the rest of this match.</p>
+          <div class="ecard-hands">
+            <section class="ecard-hand" aria-label="House's remaining cards">
+              <div class="ecard-hand-heading">House hand <span id="ecard-house-count">5 cards</span></div>
+              <div class="ecard-card-row" id="ecard-house-hand"></div>
+            </section>
+            <div class="ecard-reveal" aria-label="Last played cards">
+              <div class="revealed-card" id="ecard-house-played">House<br>waiting</div>
+              <span>VS</span>
+              <div class="revealed-card" id="ecard-player-played">Your card<br>waiting</div>
+            </div>
+            <section class="ecard-hand" aria-label="Your remaining cards">
+              <div class="ecard-hand-heading">Your hand <span id="ecard-player-count">5 cards</span></div>
+              <div class="ecard-card-row" id="ecard-player-hand"></div>
+            </section>
+          </div>
+          <div class="ecard-round-result" id="ecard-result" aria-live="polite">Play a card to reveal both cards and see the result.</div>
+          <div class="ecard-totals">
+            <span>Rounds: <strong id="ecard-rounds">0</strong></span>
+            <span>Wins: <strong id="ecard-wins">0</strong></span>
+            <span>Ties: <strong id="ecard-ties">0</strong></span>
+            <span>Losses: <strong id="ecard-losses">0</strong></span>
+            <span>Net: <strong id="ecard-net">0 units</strong></span>
+          </div>
+          <button class="ecard-reset" id="ecard-reset" type="button">New match</button>
+          <p class="ecard-note">One-unit wager per round · played cards are removed · fictional units only</p>
+        </div>
+      </section>
+      <div class="game-grid">
+        <div>
+          <div class="visual" role="img" aria-label="Emperor, citizen, and slave cards showing their win relationships">
+            <svg viewBox="0 0 420 205" xmlns="http://www.w3.org/2000/svg">
+              <defs><filter id="shadow"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-opacity=".28"/></filter></defs>
+              <path d="M111 73 C160 22 258 22 306 73" fill="none" stroke="#83c89c" stroke-width="2" stroke-dasharray="4 5"/>
+              <path d="M306 128 C257 177 161 177 111 128" fill="none" stroke="#83c89c" stroke-width="2" stroke-dasharray="4 5"/>
+              <path d="M105 132 C75 116 75 84 105 68" fill="none" stroke="#ef8580" stroke-width="2" stroke-dasharray="4 5"/>
+              <g filter="url(#shadow)">
+                <rect x="28" y="58" width="104" height="90" rx="11" fill="#263328" stroke="#83c89c"/>
+                <rect x="158" y="58" width="104" height="90" rx="11" fill="#292c25" stroke="#e7bd69"/>
+                <rect x="288" y="58" width="104" height="90" rx="11" fill="#332727" stroke="#ef8580"/>
+              </g>
+              <text x="80" y="99" text-anchor="middle" fill="#83c89c" font-size="28">♛</text>
+              <text x="210" y="99" text-anchor="middle" fill="#e7bd69" font-size="28">♟</text>
+              <text x="340" y="99" text-anchor="middle" fill="#ef8580" font-size="28">♜</text>
+              <text x="80" y="127" text-anchor="middle" fill="#f3f0e5" font-size="12" font-weight="700">EMPEROR</text>
+              <text x="210" y="127" text-anchor="middle" fill="#f3f0e5" font-size="12" font-weight="700">CITIZEN ×4</text>
+              <text x="340" y="127" text-anchor="middle" fill="#f3f0e5" font-size="12" font-weight="700">SLAVE</text>
+              <text x="210" y="35" text-anchor="middle" fill="#a9b1a3" font-size="10">Emperor beats citizen · citizen beats slave</text>
+              <text x="210" y="185" text-anchor="middle" fill="#a9b1a3" font-size="10">Slave beats Emperor · citizens tie</text>
+            </svg>
+          </div>
+          <div class="rules">
+            <h3>How to play · how to win or lose</h3>
+            <p>You start with one Slave and four Citizens. The house has one Emperor and four Citizens; it randomly plays one remaining card each round. You choose one card from your visible hand. <strong>Emperor beats Citizen, Citizen beats Slave, Slave beats Emperor.</strong> Citizens tie.</p>
+            <p>Both played cards are removed for the rest of the match, whether they win, lose, or tie. The first card is a 1-unit wager: a win earns <strong>+1</strong>, a loss costs <strong>−1</strong>, and a tie returns the stake. Click <strong>New match</strong> after all five cards are used.</p>
+          </div>
+        </div>
+        <div>
+          <h3>Opening-round probabilities by your choice</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Your card</th><th>Win</th><th>Tie</th><th>Loss</th><th>EV</th></tr></thead>
+              <tbody>
+                <tr><td>Citizen</td><td>0%</td><td>80%</td><td>20%</td><td class="negative">−0.20</td></tr>
+                <tr><td>Slave</td><td>20%</td><td>0%</td><td>80%</td><td class="negative">−0.60</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="footnote">For a freshly dealt match, the house has 1 Emperor and 4 Citizens. Citizen: 4 house Citizens tie, 1 Emperor wins. Slave: 1 Emperor loses, 4 Citizens win. Played cards are removed, so later-round odds depend on the cards left. EV is per 1-unit opening-round wager.</p>
+          <div class="stats">
+            <div class="stat"><span class="stat-label">Best choice EV / round</span><strong class="stat-value negative">−0.20 units</strong></div>
+            <div class="stat"><span class="stat-label">Best choice SD</span><strong class="stat-value">0.400 units</strong></div>
+            <div class="stat"><span class="stat-label">Long-run direction</span><strong class="stat-value negative">House advantage</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="section-row">
+        <section class="method">
+          <h3>Calculation</h3>
+          <p>Best play (Citizen): <span class="math">EV = 0.8(0) + 0.2(−1) = −0.20 units</span></p>
+          <p><span class="math">SD = √[0.8(0+.20)² + 0.2(−1+.20)²] = 0.400 units</span></p>
+          <p>Risky play (Slave): <span class="math">EV = 0.2(+1) + 0.8(−1) = −0.60 units</span>; <span class="math">SD = 0.800 units</span>.</p>
+        </section>
+        <section class="interpretation">
+          <h3>What it means</h3>
+          <p>The probability of winning with Citizen is 80% in the opening, and changes as the game progresses (d/dx = -0.20). With the house as emperor, the emperor has a significant advantages as any of the turns playing Emperor will result in a win. Statistically, the expected value of both Citizens and Slave on the player is negative, indicating that the player is expected to lose money over time. However, the high standard deviation of the risky play indicates a higher potential for large win.</p>
+        </section>
+      </div>
+      <section class="simulation">
+        <div class="sim-head"><div><h3>20-round simulation</h3><p>Each simulated round starts with freshly dealt hands; always choose Citizen.</p></div><button class="run-button" data-game="emperor">Run 20 rounds</button></div>
+        <p class="sim-summary" id="emperor-summary" aria-live="polite"></p>
+        <div class="table-wrap sim-table"><table><thead><tr><th>Round</th><th>Your card</th><th>House card</th><th>Result</th><th>Net</th></tr></thead><tbody id="emperor-results"></tbody></table></div>
+      </section>
+    </article>
+
+    <article class="game" id="yahtzee">
+      <div class="game-heading">
+        <div>
+          <span class="game-index">Game 02 · Dice</span>
+          <h2>Player-leaning Yahtzee</h2>
+          <p class="subtitle">Play a full scorecard, then explore the odds and expected value of a 175-point winning score.</p>
+        </div>
+        <span class="tag">13 turns · five dice</span>
+      </div>
+      <section class="yahtzee-game" aria-label="Playable Yahtzee scorecard">
+        <div class="tabletop">
+          <div class="tabletop-head">
+            <h3>Your Yahtzee table</h3>
+            <div class="tabletop-meta">
+              <span class="turn-counter" id="turn-counter">Turn 1 of 13</span>
+              <span class="turn-counter" id="win-target">Win at 175+ points</span>
+            </div>
+          </div>
+          <div class="play-layout">
+            <div class="play-console">
+              <span class="player-mark" aria-hidden="true">⚄</span>
+              <span class="player-label">PLAYER</span>
+              <p class="game-message" id="game-message" role="status" aria-live="polite">Click Roll Dice to begin your turn.</p>
+              <div class="dice-tray" id="dice-display" aria-label="Your five dice"></div>
+              <div class="play-actions">
+                <button id="roll-dice" type="button">Roll Dice</button>
+                <button class="new-game" id="new-game" type="button">New Game</button>
+              </div>
+              <p class="play-hint">After each roll, click dice to hold them. Roll up to three times, then choose one open scorecard category.</p>
+            </div>
+            <div>
+              <div class="scorecard">
+                <h3>Scorecard</h3>
+                <table>
+                  <thead><tr><th>Category</th><th>How it scores</th><th>You</th></tr></thead>
+                  <tbody id="scorecard-body"></tbody>
+                </table>
+              </div>
+              <p class="play-disclaimer">Practice game only · no money is wagered on this scorecard.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="game-grid">
+        <div>
+          <div class="how-to-play">
+            <h3>How to play this scorecard</h3>
+            <p>Complete one category on each of 13 turns. Roll five dice up to three times; click any dice you want to keep before rerolling. After your last roll, choose an unused scorecard row. You can choose any row—even if it scores zero—so decide whether to take points now or chase a harder category.</p>
+            <p>Upper rows score the matching faces. Lower rows score combinations such as three of a kind, a full house, straights, or five matching dice. After all 13 turns, finish with at least <strong>175 points to win</strong>; a lower score is a loss.</p>
+          </div>
+        </div>
+        <div>
+          <section class="scorecard-win-report">
+            <h3>Scorecard win probability · 175-point target</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Scorecard result</th><th>Probability</th><th>Observed</th></tr></thead>
+                <tbody>
+                  <tr><td>Win · score ≥175</td><td class="positive">66.239%</td><td>66,239 / 100,000</td></tr>
+                  <tr><td>Loss · score &lt;175</td><td class="negative">33.761%</td><td>33,761 / 100,000</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="footnote">Method: 100,000 simulated full scorecards using the category-aware strategy above. <span class="math">p-hat = wins / games = 66,239 / 100,000 = 0.66239</span>. The approximate 95% Monte Carlo interval is 65.95%–66.53%; mean final score was 194.05 points (SD 38.73). This estimate depends on the strategy and is not an exact probability for all play.</p>
+          </section>
+          <h3>Gambling example · 175-point scorecard wager</h3>
+          <p class="subtitle">For comparison, wager 1 unit on a complete 13-turn scorecard. This example assumes a net profit of 25 units for reaching 175 points and a 1-unit loss otherwise.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Outcome</th><th>Probability</th><th>Net</th></tr></thead>
+              <tbody>
+                <tr><td>Win · score ≥175</td><td><span class="barline"><span class="bar"><i style="width:66.239%"></i></span>66.239%</span></td><td class="positive">+25</td></tr>
+                <tr><td>Loss · score &lt;175</td><td><span class="barline"><span class="bar"><i style="width:33.761%"></i></span>33.761%</span></td><td class="negative">−1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="footnote">Method: use the 100,000-game scorecard simulation above; the win and loss probabilities are strategy-dependent estimates. The individual simulated game results were not saved.</p>
+          <div class="stats">
+            <div class="stat"><span class="stat-label">Expected value / wager</span><strong class="stat-value positive">+16.222 units</strong></div>
+            <div class="stat"><span class="stat-label">Standard deviation</span><strong class="stat-value">12.295 units</strong></div>
+            <div class="stat"><span class="stat-label">Long-run direction</span><strong class="stat-value positive">Player advantage</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="section-row">
+        <section class="method">
+          <h3>Calculation</h3>
+          <p>Let <span class="math">p = 0.66239</span>. Then <span class="math">EV = 25p − 1(1−p) = 26p − 1 ≈ +16.222</span> units per wager.</p>
+          <p><span class="math">SD = √[p(25−EV)² + (1−p)(−1−EV)²] = 26√[p(1−p)] ≈ 12.295</span> units.</p>
+        </section>
+        <section class="interpretation">
+          <h3>What it means</h3>
+          <p>Given +25-unit for winning and −1-unit for losing, the player's expected return is <strong class="positive">+16.222 units per wager</strong>; the house is expected to lose that amount on average. The standard deviation, <span class="math">SD ≈ 12.295</span>, indicates that the probability of a single wager losing money is insignificant. (P(<span class="math">X &lt; 0</span>) = <span class="math"> sum(lambda X: (X − 16.222) / 12.295)</span>)</p>
+        </section>
+      </div>
+      <section class="simulation">
+        <div class="sim-head"><div><h3>20-game simulation · 175-point target</h3><p>Each game scores all 13 categories with the category-aware strategy, then checks whether the final score reaches 175.</p></div><button class="run-button" data-game="yahtzee">Run 20 games</button></div>
+        <p class="sim-summary" id="yahtzee-summary" aria-live="polite"></p>
+        <div class="table-wrap sim-table"><table><thead><tr><th>Game</th><th>Final score</th><th>Outcome</th><th>Margin from target</th></tr></thead><tbody id="yahtzee-results"></tbody></table></div>
+      </section>
+    </article>
+
+    <article class="game" id="pachinko">
+      <div class="game-heading">
+        <div>
+          <span class="game-index">Game 03 · Kaiji-inspired</span>
+          <h2>The Pachinko Machine</h2>
+          <p class="subtitle">A brutal jackpot run inspired by the high-stakes tension of Kaiji: forty random bounces, one exact winning route, and a massive prize.</p>
+        </div>
+        <span class="tag">40 rows · one winning pocket</span>
+      </div>
+      <section class="pachinko-game" aria-label="Playable high-stakes pachinko machine">
+        <div class="pachinko-board">
+          <div class="pachinko-head">
+            <div>
+              <h3>The 40-Row Jackpot</h3>
+              <p>Forty triangular peg rows lead to 41 pockets. The far-right pocket requires 40 Rights in a row.</p>
+            </div>
+            <div class="jackpot-badge">+500,000 units<small>profit on a 1-unit wager</small></div>
+          </div>
+          <p class="path-caption">TARGET ROUTE: <strong>RRRRRRRRRR RRRRRRRRRR RRRRRRRRRR RRRRRRRRRR</strong></p>
+          <div class="path-grid" id="pachinko-path" aria-label="The last ball's 40 bounce results"></div>
+          <div class="pachinko-3d" id="pachinko-3d" role="img" aria-label="Three-dimensional triangular pachinko board where small white balls drop through forty rows of pegs">
+            <canvas id="pachinko-canvas"></canvas>
+          </div>
+          <p class="pachinko-3d-status" id="pachinko-3d-status">Loading Three.js pachinko board…</p>
+          <div class="pachinko-controls">
+            <label class="batch-label" for="pachinko-batch">Balls per drop
+              <input id="pachinko-batch" type="number" min="1" max="20" step="1" value="5">
+            </label>
+            <button class="drop-ball" id="drop-ball" type="button" title="Click repeatedly to drop more balls while earlier balls animate">Drop 1 Ball · Wager 1</button>
+            <button class="drop-ball drop-batch" id="drop-batch" type="button">Drop Batch</button>
+          </div>
+          <p class="path-caption" id="pachinko-batch-odds">Click Drop 1 Ball repeatedly, even while balls are in flight. Each ball has about a 1 in 1.10 trillion jackpot chance.</p>
+          <p class="pachinko-status" id="pachinko-game-status" role="status" aria-live="polite">Every ball must follow the all-Right route to win. Each ball costs 1 unit.</p>
+          <div class="pachinko-totals">
+            <span>Balls dropped: <strong id="pachinko-rounds">0</strong></span>
+            <span>Jackpots: <strong id="pachinko-jackpots">0</strong></span>
+            <span>Net: <strong id="pachinko-net">0 units</strong></span>
+          </div>
+          <button class="pachinko-reset" id="pachinko-reset" type="button">Reset machine stats</button>
+        </div>
+      </section>
+      <div class="game-grid">
+        <div>
+          <div class="rules">
+            <h3>How to play · how to win or lose</h3>
+            <p>Click <strong>Drop 1 Ball</strong> as often as you like—even while previous balls are still falling—or choose a batch of 1–20 balls to launch together. Every ball travels through a triangular field of 40 peg rows, making 40 independent Left-or-Right bounces. There are 41 bottom pockets; the far-right jackpot pocket requires <strong>40 Rights in a row</strong>.</p>
+            <p>The jackpot pays <strong>+500,000 units net</strong> (500,000:1 profit); a miss loses <strong>−1 unit</strong>. This is a deliberately extreme, simplified model inspired by the anime—not a claim about the exact machine or its real-world odds.</p>
+          </div>
+        </div>
+        <div>
+          <h3>Outcome probabilities · per ball</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Outcome</th><th>Method</th><th class="prob-cell">Probability</th><th>Net</th></tr></thead>
+              <tbody>
+                <tr><td>Jackpot</td><td>1 path of 2⁴⁰</td><td>0.00000000009095%</td><td class="positive">+500,000</td></tr>
+                <tr><td>Miss</td><td>All other paths</td><td>99.99999999990905%</td><td class="negative">−1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="footnote">Method: 40 fair bounces create 2⁴⁰ = 1,099,511,627,776 equally likely routes. Only the all-Right route wins: about 1 in 1.10 trillion. A batch of n balls has approximately n/2⁴⁰ chance to hit.</p>
+          <div class="stats">
+            <div class="stat"><span class="stat-label">Expected value / ball</span><strong class="stat-value negative">−0.9999995 units</strong></div>
+            <div class="stat"><span class="stat-label">Standard deviation</span><strong class="stat-value">0.477 units</strong></div>
+            <div class="stat"><span class="stat-label">Long-run direction</span><strong class="stat-value negative">House advantage</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="section-row">
+        <section class="method">
+          <h3>Calculation</h3>
+          <p>Let <span class="math">p = 1/2⁴⁰</span>. Then <span class="math">EV = 500,000p − 1(1−p) ≈ −0.9999995 units per ball</span>.</p>
+          <p><span class="math">SD = √[p(500,000−EV)² + (1−p)(−1−EV)²] ≈ 0.477 units</span></p>
+        </section>
+        <section class="interpretation">
+          <h3>What it means</h3>
+          <p>The 500,000-unit prize is huge, but the odds are even more extreme: the player loses almost the full <strong class="negative">1-unit wager per ball on average</strong>. Break-even would require a net jackpot profit of 1,099,511,627,775 units per ball. Even 20 simultaneous balls have only about a 1-in-55-billion chance of any jackpot.</p>
+        </section>
+      </div>
+      <section class="simulation">
+        <div class="sim-head"><div><h3>20-ball simulation</h3><p>Each simulated ball makes 40 independent bounces; only 40 Rights wins.</p></div><button class="run-button" data-game="pachinko">Run 20 balls</button></div>
+        <p class="sim-summary" id="pachinko-summary" aria-live="polite"></p>
+        <div class="table-wrap sim-table"><table><thead><tr><th>Round</th><th>Route</th><th>Result</th><th>Net</th></tr></thead><tbody id="pachinko-results"></tbody></table></div>
+      </section>
+    </article>
+  </main>
+  <footer class="wrap">Probability describes long-run averages, not a promise about any one session. Please play for fun, not income.</footer>
+
+  <script src="script/common.js"></script>
+  <script src="script/ecard.js"></script>
+  <script src="script/yahtzee.js"></script>
+  <script src="script/pachinko.js"></script>
+  <script src="script/main.js"></script>
+</body>
+</html>

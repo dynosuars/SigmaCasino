@@ -1,0 +1,38 @@
+.pachinko-game { margin: 24px 0 30px; }
+.pachinko-board {
+  padding: clamp(16px, 3vw, 26px);
+  border: 4px solid #fff;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #253129, #111a16);
+  box-shadow: 0 7px 18px rgba(0,0,0,.2), inset 0 0 0 1px rgba(255,255,255,.1);
+  color: #fff;
+}
+.pachinko-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.pachinko-head h3 { margin-bottom: 4px; font-size: 1.15rem; }
+.pachinko-head p { margin: 0; color: rgba(255,255,255,.75); font-size: .85rem; }
+.jackpot-badge { flex: 0 0 auto; padding: 8px 11px; border: 1px solid #f4d94c; border-radius: 6px; background: rgba(244,217,76,.12); color: #ffe66c; font-weight: 850; text-align: center; }
+.jackpot-badge small { display: block; color: rgba(255,255,255,.78); font-size: .65rem; font-weight: 500; }
+.pachinko-3d { width: min(100%, 560px); height: 410px; margin: 16px auto 0; overflow: hidden; border: 1px solid rgba(255,255,255,.24); border-radius: 9px; background: #101914; box-shadow: inset 0 0 28px rgba(0,0,0,.4); }
+.pachinko-3d canvas { display: block; width: 100%; height: 100%; }
+.pachinko-3d-status { margin: 6px 0 0; color: rgba(255,255,255,.58); font-size: .7rem; text-align: center; }
+.path-caption { margin: 19px 0 8px; color: rgba(255,255,255,.8); font-size: .8rem; }
+.path-caption strong { color: #ffe66c; letter-spacing: .12em; }
+.path-grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
+.path-step { display: grid; min-height: 34px; place-items: center; border: 1px solid rgba(255,255,255,.22); border-radius: 5px; background: rgba(255,255,255,.07); color: rgba(255,255,255,.48); font: 700 .75rem ui-monospace, SFMono-Regular, Consolas, monospace; }
+.path-step.target { border-color: rgba(244,217,76,.65); color: #ffe66c; }
+.path-step.hit { background: #136c36; color: #fff; }
+.path-step.miss { background: #8e3030; color: #fff; }
+.pachinko-controls { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 17px; }
+.batch-label { display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,.9); font-size: .83rem; font-weight: 700; }
+.batch-label input { width: 70px; padding: 9px 7px; border: 1px solid #b8c2c8; border-radius: 5px; background: #fff; color: #1d2c3b; font: inherit; text-align: center; }
+.drop-ball { padding: 11px 20px; border: 1px solid #ffe66c; border-radius: 6px; background: #f0d64c; color: #20271d; cursor: pointer; font-weight: 850; box-shadow: 0 3px 0 #9c8625; }
+.drop-ball:hover:not(:disabled) { background: #ffe978; }
+.drop-ball:disabled { cursor: wait; opacity: .7; }
+.drop-ball:active { transform: translateY(2px); box-shadow: 0 1px 0 #9c8625; }
+.drop-batch { border-color: rgba(255,255,255,.55); background: #2e7651; color: #fff; box-shadow: 0 3px 0 #194b32; }
+.drop-batch:hover:not(:disabled) { background: #388a5f; }
+.pachinko-status { min-height: 43px; margin: 15px 0 0; padding: 10px 13px; border-radius: 5px; background: rgba(0,0,0,.28); color: #fff; text-align: center; font-size: .88rem; }
+.pachinko-totals { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 25px; margin-top: 12px; color: rgba(255,255,255,.8); font-size: .82rem; }
+.pachinko-totals strong { color: #ffe66c; }
+.pachinko-reset { display: block; margin: 13px auto 0; padding: 7px 12px; border: 1px solid rgba(255,255,255,.45); border-radius: 5px; background: transparent; color: #fff; cursor: pointer; }
+.pachinko-reset:hover { background: rgba(255,255,255,.1); }
