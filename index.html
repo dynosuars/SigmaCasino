@@ -23,7 +23,8 @@
 
   <main class="wrap">
     <section class="hero">
-      <span class="eyebrow">AP Statistics</span>
+      <span class="eyebrow">AP Statistics</span><br>
+      <span>Website by Alexander Liang He</span>
       <h1>Three games.<br>Probability in a nutshell</h1>
       <p>哪有小孩天天哭，哪有赌狗天天输</p>
       <img src="images/gambling.jpg" alt="Gambling" width="600" height="400">
@@ -130,7 +131,7 @@
         <section class="method">
           <h3>Calculation</h3>
           <p>Best play (Citizen): <span class="math">EV = 0.8(0) + 0.2(−1) = −0.20 units</span></p>
-          <p><span class="math">SD = √[0.8(0+.20)² + 0.2(−1+.20)²] = 0.400 units</span></p>
+          <p><span class="math">SD = math.sqrt(0.8(0+.20)² + 0.2(−1+.20)²) = 0.400 units</span></p>
           <p>Risky play (Slave): <span class="math">EV = 0.2(+1) + 0.8(−1) = −0.60 units</span>; <span class="math">SD = 0.400 units</span>.</p>
         </section>
         <section class="interpretation">
@@ -148,7 +149,7 @@
     <article class="game" id="yahtzee">
       <div class="game-heading">
         <div>
-          <span class="game-index">Game 02 · Dice</span>
+          <span class="game-index">Game 02 · Yahtzee</span>
           <h2>Player-leaning Yahtzee</h2>
           <p class="subtitle">Play a full scorecard, then explore the odds and expected value of a 175-point winning score.</p>
         </div>
@@ -208,7 +209,7 @@
                 </tbody>
               </table>
             </div>
-            <p class="footnote">Method: 100,000 simulated full scorecards using the category-aware strategy above. <span class="math">p-hat = wins / games = 66,239 / 100,000 = 0.66239</span>. The approximate 95% Monte Carlo interval is 65.95%–66.53%; mean final score was 194.05 points (SD 38.73). This estimate depends on the strategy and is not an exact probability for all play.</p>
+            <p class="footnote">Method: 100,000 simulated full scorecards using Node.Js <span class="math">p-hat = wins / games = 66,239 / 100,000 = 0.66239</span>. The approximate 95% Monte Carlo interval is 65.95%–66.53%; mean final score was 194.05 points (SD 38.73). This estimate depends on the strategy and is not an exact probability for all play.</p>
           </section>
           <h3>Gambling example · 175-point scorecard wager</h3>
           <p class="subtitle">For comparison, wager 1 unit on a complete 13-turn scorecard. This example assumes a net profit of 25 units for reaching 175 points and a 1-unit loss otherwise.</p>
@@ -233,7 +234,7 @@
         <section class="method">
           <h3>Calculation</h3>
           <p>Let <span class="math">p = 0.66239</span>. Then <span class="math">EV = 25p − 1(1−p) = 26p − 1 ≈ +16.222</span> units per wager.</p>
-          <p><span class="math">SD = √[p(25−EV)² + (1−p)(−1−EV)²] = 26√[p(1−p)] ≈ 12.295</span> units.</p>
+          <p><span class="math">SD = math.sqrt([p(25−EV)² + (1−p)(−1−EV)²]) = 26 * math.sqrt([p(1−p)]) ≈ 12.295</span> units.</p>
         </section>
         <section class="interpretation">
           <h3>What it means</h3>
@@ -319,7 +320,7 @@
         <section class="method">
           <h3>Calculation</h3>
           <p>Let <span class="math">p = 1/2⁴⁰</span>. Then <span class="math">EV = 500,000p − 1(1−p) ≈ −0.9999995 units per ball</span>.</p>
-          <p><span class="math">SD = √[p(500,000−EV)² + (1−p)(−1−EV)²] ≈ 0.477 units</span></p>
+          <p><span class="math">SD = math.sqrt([p(500,000−EV)² + (1−p)(−1−EV)²]) ≈ 0.477 units</span></p>
         </section>
         <section class="interpretation">
           <h3>What it means</h3>
