@@ -31,8 +31,8 @@ function renderPachinkoPath(path) {
 
 function updatePachinkoBatchOdds() {
   const batchSize = Number(byId("pachinko-batch").value);
-  if (!Number.isInteger(batchSize) || batchSize < 1 || batchSize > 20) {
-    byId("pachinko-batch-odds").textContent = "Each ball has about a 1 in 1.10 trillion jackpot chance. Choose a whole number from 1 to 20 for a batch.";
+  if (!Number.isInteger(batchSize) || batchSize < 1 || batchSize > 100000) {
+    byId("pachinko-batch-odds").textContent = "Each ball has about a 1 in 1.10 trillion jackpot chance. Choose a whole number from 1 to 100000000 for a batch.";
     return;
   }
   const approximateOdds = Math.round((2 ** 40) / batchSize).toLocaleString();
@@ -83,8 +83,8 @@ function dropPachinkoBalls(batchSize) {
 function dropPachinkoBatch() {
   const batchInput = byId("pachinko-batch");
   const batchSize = Number(batchInput.value);
-  if (!Number.isInteger(batchSize) || batchSize < 1 || batchSize > 20) {
-    byId("pachinko-game-status").textContent = "Enter a whole number of balls from 1 to 20 before dropping a batch.";
+  if (!Number.isInteger(batchSize) || batchSize < 1 || batchSize > 100000000) {
+    byId("pachinko-game-status").textContent = "Enter a whole number of balls from 1 to 100000000 before dropping a batch.";
     batchInput.focus();
     return;
   }
@@ -216,7 +216,7 @@ function initializePachinkoScene(THREE) {
           ball.position.z = 0.42 + layer + index * 0.006 + Math.sin(progress * Math.PI) * 0.09;
         } else {
           const progress = (elapsed - drop.stepsDuration) / drop.settleDuration;
-          ball.position.x = (rightCount - 20) * 0.18;
+          ball.position.x = (rightCount - 100000000) * 0.18;
           ball.position.y = 4.25 - 40 * 0.18 - progress * 0.72 + stack * 0.12;
           ball.position.z = 0.42 + layer + index * 0.006 + progress * 0.1;
         }
@@ -226,7 +226,7 @@ function initializePachinkoScene(THREE) {
 
       if (elapsed >= drop.duration) {
         drop.balls.forEach(({ ball, rightCount, stack, layer, visibleBall }, index) => {
-          ball.position.set((rightCount - 20) * 0.18, -3.95 + stack * 0.12, 0.55 + layer + index * 0.006);
+          ball.position.set((rightCount - 100000000) * 0.18, -3.95 + stack * 0.12, 0.55 + layer + index * 0.006);
           visibleBall.settled = true;
         });
         trimVisibleBalls();
